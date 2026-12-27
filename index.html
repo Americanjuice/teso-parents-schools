@@ -7,9 +7,12 @@
 <meta name="description" content="A community-led Christian school network in Teso, Uganda, serving 1,284 children. Sponsor a child, fund a greenhouse or clean water, or partner with us.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="styles.css">
+<style>
+/* Keep the fixed "Powered by Netlify" badge off page content on phones: extra scroll room below the footer. */
+@media (max-width:860px){body{padding-bottom:96px}}
+</style>
 </head>
 <body>
-<div class="review-banner" id="reviewBanner">Review draft for Jason. Not shared with Charles yet. Grey boxes mark photos and forms still to come.</div>
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -170,6 +173,11 @@
       </figure>
     </div>
 
+    <figure class="grounds-photo">
+      <img src="img/school-grounds-teso.jpg" alt="School compound in Teso with a white building with an orange roof, a grey block of classrooms with orange doors, and a dirt and grass yard." width="1016" height="762" loading="lazy">
+      <figcaption>Our school grounds in Teso</figcaption>
+    </figure>
+
     <h3 class="sub" id="see-our-schools">See our schools</h3>
     <div class="videos">
       <figure class="video"><video controls preload="none" playsinline poster="https://cdn.jsdelivr.net/gh/Americanjuice/teso-parents-schools@main/video/classroom-hands-raised-poster.jpg"><source src="https://cdn.jsdelivr.net/gh/Americanjuice/teso-parents-schools@main/video/classroom-hands-raised.mp4" type="video/mp4">Your browser does not support video.</video><figcaption>Pupils at Teso Parents school</figcaption></figure>
@@ -177,8 +185,11 @@
       <figure class="video"><video controls preload="none" playsinline poster="https://cdn.jsdelivr.net/gh/Americanjuice/teso-parents-schools@main/video/outdoor-assembly-poster.jpg"><source src="https://cdn.jsdelivr.net/gh/Americanjuice/teso-parents-schools@main/video/outdoor-assembly.mp4" type="video/mp4">Your browser does not support video.</video><figcaption>A community gathering</figcaption></figure>
       <figure class="video"><video controls preload="none" playsinline poster="https://cdn.jsdelivr.net/gh/Americanjuice/teso-parents-schools@main/video/profile-tailoring-skills-poster.jpg"><source src="https://cdn.jsdelivr.net/gh/Americanjuice/teso-parents-schools@main/video/profile-tailoring-skills.mp4" type="video/mp4">Your browser does not support video.</video><figcaption>A skills profile from our community</figcaption></figure>
       <figure class="video"><video controls preload="none" playsinline poster="https://cdn.jsdelivr.net/gh/Americanjuice/teso-parents-schools@main/video/profile-staff-member-poster.jpg"><source src="https://cdn.jsdelivr.net/gh/Americanjuice/teso-parents-schools@main/video/profile-staff-member.mp4" type="video/mp4">Your browser does not support video.</video><figcaption>A message from our school community</figcaption></figure>
+      <figure class="video"><video controls preload="none" playsinline poster="video/welding-workshop-obulengorok-1-poster.jpg"><source src="video/welding-workshop-obulengorok-1.mp4" type="video/mp4">Your browser does not support video.</video><figcaption>Welding workshop in Obulengorok village</figcaption></figure>
+      <figure class="video"><video controls preload="none" playsinline poster="video/welding-workshop-obulengorok-2-poster.jpg"><source src="video/welding-workshop-obulengorok-2.mp4" type="video/mp4">Your browser does not support video.</video><figcaption>Skills training: welding in Obulengorok</figcaption></figure>
     </div>
 
+    <!-- Stories section hidden until Pastor Charles sends the three stories (Dec 15, 2026).
     <h3 class="sub">Stories from our schools</h3>
     <div class="stories">
       <article class="story">
@@ -197,6 +208,7 @@
         <p class="pending">Story to come from Pastor Charles: a mother or farmer whose family changed through organic farming training.</p>
       </article>
     </div>
+    -->
 
     <div class="pilot">
       <div>
@@ -243,13 +255,37 @@
     <div class="give-grid">
       <div class="give feature"><span class="amt">$30<small>/month</small></span><h3>Sponsor a child</h3><p>Help keep a child in school with learning materials and meals.</p><a href="#donor-form" class="btn" data-interest="Sponsor a child ($30/month)">I want to sponsor</a></div>
       <div class="give"><span class="amt">$2,000</span><h3>Sponsor a greenhouse</h3><p>A low-cost greenhouse with drip irrigation that feeds a school year-round.</p><a href="#donor-form" class="btn btn-outline" data-interest="Greenhouse sponsorship ($2,000)">Fund a greenhouse</a></div>
+      <div class="give"><span class="amt">$2,000</span><h3>Writing for 400 students</h3><p>One year of the Guthridge Writing System for 400 students, learning to write with pencil and paper.</p><p class="small">Your gift funds writing supplies and instruction for students learning through the Guthridge Writing System.</p><a href="#donor-form" class="btn btn-outline" data-interest="Writing for 400 students ($2,000)">Give $2,000</a></div>
       <div class="give"><span class="amt">10,000 L</span><h3>Rainwater tank</h3><p>Clean water for a school. Three tanks are needed ($3,500 total).</p><a href="#donor-form" class="btn btn-outline" data-interest="Rainwater tank">Invest in clean water</a></div>
       <div class="give"><span class="amt">Any gift</span><h3>General gift</h3><p>Goes where it is needed most: materials, feeding and teachers.</p><a href="#donor-form" class="btn btn-outline" data-interest="General gift">Invest in a child's future</a></div>
     </div>
     <div class="form-block" id="donor-form">
       <h3>Tell us how you'd like to invest in their future</h3>
       <p>Share your details and we'll follow up personally.</p>
-      <div class="hl-form" data-form="donor"></div>
+      <form class="contact-form" action="mailto:tesoparents@gmail.com" method="get" data-mailto-form data-subject="Teso Donor Interest" data-kind="donor">
+        <div class="row">
+          <label>First name<input name="First name" autocomplete="given-name" required></label>
+          <label>Last name<input name="Last name" autocomplete="family-name" required></label>
+        </div>
+        <div class="row">
+          <label>Email<input type="email" name="Email" autocomplete="email" required></label>
+          <label>Phone (optional)<input type="tel" name="Phone" autocomplete="tel"></label>
+        </div>
+        <div class="row">
+          <label>Country<input name="Country" autocomplete="country-name"></label>
+          <label>I'm interested in<select name="I'm interested in"><option value="">Please choose</option><option>Sponsor a child ($30/month)</option><option>Greenhouse sponsorship ($2,000)</option><option>Writing for 400 students ($2,000)</option><option>Rainwater tank</option><option>General gift</option><option>Prayer partner</option></select></label>
+        </div>
+        <label>Message<textarea name="Message" rows="4"></textarea></label>
+        <button type="submit" class="btn">Send by email</button>
+        <p class="form-fallback">Prefer to write directly? Email <a href="mailto:tesoparents@gmail.com">tesoparents@gmail.com</a> or message us on WhatsApp at <a href="https://wa.me/256772851726">+256 772 851 726</a>.</p>
+        <div class="form-result" hidden>
+          <p class="form-result-title">Your email app should now open with your message ready to send to tesoparents@gmail.com. Press Send in your email app.</p>
+          <p>If your email app did not open, copy the message below and send it to <a href="mailto:tesoparents@gmail.com">tesoparents@gmail.com</a>, or send it on WhatsApp to <a href="https://wa.me/256772851726">+256 772 851 726</a>.</p>
+          <label>Your message<textarea class="form-summary" readonly rows="8"></textarea></label>
+          <div class="form-result-actions"><button type="button" class="btn btn-outline copy-summary">Copy message</button> <a class="btn open-email" href="mailto:tesoparents@gmail.com">Open email again</a> <a class="btn btn-outline send-whatsapp" href="https://wa.me/256772851726" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+          <p class="copy-status" aria-live="polite"></p>
+        </div>
+      </form>
     </div>
   </div>
 </section>
@@ -272,7 +308,36 @@
       <div class="form-block light-card" id="gws-form">
         <h3>Bring GWS to your school</h3>
         <p>For schools and teachers who want training.</p>
-        <div class="hl-form" data-form="gws"></div>
+        <form class="contact-form" action="mailto:tesoparents@gmail.com" method="get" data-mailto-form data-subject="Teso Bring GWS to Your School" data-kind="gws">
+          <div class="row">
+            <label>First name<input name="First name" autocomplete="given-name" required></label>
+            <label>Last name<input name="Last name" autocomplete="family-name" required></label>
+          </div>
+          <div class="row">
+            <label>Email<input type="email" name="Email" autocomplete="email" required></label>
+            <label>Phone / WhatsApp<input type="tel" name="Phone / WhatsApp" autocomplete="tel"></label>
+          </div>
+          <div class="row">
+            <label>School name<input name="School name" autocomplete="organization"></label>
+            <label>Role<select name="Role"><option value="">Please choose</option><option>Head teacher</option><option>Teacher</option><option>Director</option><option>Other</option></select></label>
+          </div>
+          <label>Town / district and country<input name="Town / district and country"></label>
+          <div class="row">
+            <label>Number of teachers<input type="number" name="Number of teachers" min="0" inputmode="numeric"></label>
+            <label>Number of students<input type="number" name="Number of students" min="0" inputmode="numeric"></label>
+          </div>
+          <label>Preferred training<select name="Preferred training"><option value="">Please choose</option><option>Conference venue near us</option><option>At Teso Parents' schools</option><option>Either</option></select></label>
+          <label>Message<textarea name="Message" rows="4"></textarea></label>
+          <button type="submit" class="btn">Send by email</button>
+          <p class="form-fallback">Prefer to write directly? Email <a href="mailto:tesoparents@gmail.com">tesoparents@gmail.com</a> or message us on WhatsApp at <a href="https://wa.me/256772851726">+256 772 851 726</a>.</p>
+          <div class="form-result" hidden>
+          <p class="form-result-title">Your email app should now open with your message ready to send to tesoparents@gmail.com. Press Send in your email app.</p>
+          <p>If your email app did not open, copy the message below and send it to <a href="mailto:tesoparents@gmail.com">tesoparents@gmail.com</a>, or send it on WhatsApp to <a href="https://wa.me/256772851726">+256 772 851 726</a>.</p>
+          <label>Your message<textarea class="form-summary" readonly rows="8"></textarea></label>
+          <div class="form-result-actions"><button type="button" class="btn btn-outline copy-summary">Copy message</button> <a class="btn open-email" href="mailto:tesoparents@gmail.com">Open email again</a> <a class="btn btn-outline send-whatsapp" href="https://wa.me/256772851726" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+          <p class="copy-status" aria-live="polite"></p>
+        </div>
+        </form>
       </div>
     </div>
   </div>
@@ -292,7 +357,34 @@
     </div>
     <div class="form-block" id="partner-form">
       <h3>Partner with us</h3>
-      <div class="hl-form" data-form="partner"></div>
+      <form class="contact-form" action="mailto:tesoparents@gmail.com" method="get" data-mailto-form data-subject="Teso Partner With Us" data-kind="partner">
+        <div class="row">
+          <label>First name<input name="First name" autocomplete="given-name" required></label>
+          <label>Last name<input name="Last name" autocomplete="family-name" required></label>
+        </div>
+        <div class="row">
+          <label>Email<input type="email" name="Email" autocomplete="email" required></label>
+          <label>Phone<input type="tel" name="Phone" autocomplete="tel"></label>
+        </div>
+        <div class="row">
+          <label>Organization name<input name="Organization name" autocomplete="organization"></label>
+          <label>Organization type<select name="Organization type"><option value="">Please choose</option><option>Church</option><option>NGO</option><option>Foundation/Funder</option><option>Business</option><option>Individual</option><option>Other</option></select></label>
+        </div>
+        <div class="row">
+          <label>Country<input name="Country" autocomplete="country-name"></label>
+          <label>Partnership interest<select name="Partnership interest"><option value="">Please choose</option><option>Program funding</option><option>Church partnership</option><option>Volunteer/visit</option><option>Other</option></select></label>
+        </div>
+        <label>Message<textarea name="Message" rows="4"></textarea></label>
+        <button type="submit" class="btn">Send by email</button>
+        <p class="form-fallback">Prefer to write directly? Email <a href="mailto:tesoparents@gmail.com">tesoparents@gmail.com</a> or message us on WhatsApp at <a href="https://wa.me/256772851726">+256 772 851 726</a>.</p>
+        <div class="form-result" hidden>
+          <p class="form-result-title">Your email app should now open with your message ready to send to tesoparents@gmail.com. Press Send in your email app.</p>
+          <p>If your email app did not open, copy the message below and send it to <a href="mailto:tesoparents@gmail.com">tesoparents@gmail.com</a>, or send it on WhatsApp to <a href="https://wa.me/256772851726">+256 772 851 726</a>.</p>
+          <label>Your message<textarea class="form-summary" readonly rows="8"></textarea></label>
+          <div class="form-result-actions"><button type="button" class="btn btn-outline copy-summary">Copy message</button> <a class="btn open-email" href="mailto:tesoparents@gmail.com">Open email again</a> <a class="btn btn-outline send-whatsapp" href="https://wa.me/256772851726" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+          <p class="copy-status" aria-live="polite"></p>
+        </div>
+      </form>
     </div>
   </div>
 </section>
@@ -319,6 +411,7 @@
 <footer class="footer">
   <div class="wrap">
     <p>&copy; 2026 Teso Parents' Nursery and Primary Schools. A community-led initiative transforming Teso children.</p>
+    <p><a href="/child-protection" style="color:#e9dcd2;text-decoration:underline">Child Protection Policy</a></p>
   </div>
 </footer>
 

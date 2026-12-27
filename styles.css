@@ -72,6 +72,7 @@ a{color:var(--red)}
 .give-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;margin:28px 0 48px}
 .give{background:#fff;border-radius:var(--r);padding:26px;border:2px solid var(--red-l);display:flex;flex-direction:column}
 .give p{color:var(--muted);flex:1}
+.give p.small{flex:none}
 .give .amt{font-size:2.1rem;font-weight:800;color:var(--red)}
 .give .amt small{font-size:1rem;font-weight:600}
 .give.feature{background:var(--red);color:#fff;border-color:var(--red)}
@@ -115,3 +116,66 @@ address{font-style:normal;font-size:1.05rem}
 .give-intro{display:grid;grid-template-columns:1fr 260px;gap:32px;align-items:start}
 .poster-link img{width:100%;border-radius:10px;box-shadow:0 8px 24px rgba(80,30,10,.18);display:block}
 @media (max-width:860px){.give-intro{grid-template-columns:1fr}.poster-link img{max-width:320px;margin:0 auto}}
+
+/* Font fix, 8 December 2026: Jason's standing rule, no text smaller than 18pt (24px on screen).
+ * Root raised from the 16px default to 24px, so every rem-based size grows 1.5x
+ * (body 17px -> 24px, h3 20px -> 30px, h1/h2 scale too). Selectors that were below
+ * 1rem are lifted to 1rem (= 24px). Remove this block to roll back. */
+html{font-size:24px}
+body{font-size:24px}
+.eyebrow,.photo-strip figcaption,.small,.nav a,.footer,.hero-stats span,.need .dtl,.video figcaption,
+.review-banner,.ph-label,.form-slot,.region p,.contact-form label,.contact-form input,.contact-form select,
+.contact-form textarea,.enroll,.enroll thead th,button,input,select,textarea{font-size:1rem}
+button,.contact-form button{font-family:inherit}
+/* Layout fixes for the larger text */
+.site-header .header-inner{min-height:64px;height:auto;padding-top:8px;padding-bottom:8px;gap:12px}
+.brand-mark{flex:none}
+@media (max-width:860px){
+  .nav{top:100%}
+  .header-inner{flex-wrap:wrap}
+  .brand{min-width:0}
+}
+.paybox dl{grid-template-columns:max-content minmax(0,1fr)}
+.paybox dd{overflow-wrap:anywhere}
+/* Grid/flex children may shrink below the min-content width of long <select> options,
+ * so the contact form and its column stay inside the screen at the larger text size. */
+.two-col>*,.contact-form,.contact-form .row>*,.contact-form label{min-width:0}
+.contact-form input,.contact-form select,.contact-form textarea{max-width:100%;min-width:0}
+/* Header layout at the larger text: each nav item stays on one line; the brand sits on
+ * its own centered line and the nav links wrap onto lines below it (desktop). */
+.nav a{white-space:nowrap}
+@media (min-width:861px){
+  .site-header .header-inner{flex-wrap:wrap;justify-content:center;row-gap:4px;max-width:none;padding-left:12px;padding-right:12px}
+  .site-header .brand{flex:0 0 100%;justify-content:center}
+  .site-header .nav{flex-wrap:wrap;justify-content:center;gap:8px 22px}
+}
+@media (max-width:860px){
+  .site-header .header-inner{flex-wrap:nowrap;align-items:center}
+  .site-header .brand{flex:1 1 auto;min-width:0}
+  .site-header .nav-toggle{flex:none;margin-left:auto}
+}
+
+/* New photo from Pastor Charles, 17 December 2026: full-width grounds photo above "See our schools", shown uncropped. */
+.grounds-photo{margin:0 auto 48px;max-width:1016px}
+.grounds-photo img{width:100%;max-width:100%;height:auto;display:block;border-radius:var(--r)}
+.grounds-photo figcaption{font-size:1rem;color:var(--muted);padding:8px 2px 0;line-height:1.3}
+
+
+/* Email forms, 27 December 2026: replace the embedded third-party forms.
+ * Each form opens the visitor's email app addressed to tesoparents@gmail.com.
+ * Dark text on a white card, same 24px minimum text size as the rest of the site. */
+.contact-form{display:grid;gap:14px;margin-top:14px;color:var(--ink)}
+.contact-form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;color:var(--ink)}
+.contact-form input,.contact-form select,.contact-form textarea{display:block;width:100%;box-sizing:border-box;border:2px solid #c9b7a6;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);font-family:inherit;font-weight:400}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:3px solid var(--gold);border-color:var(--red)}
+.contact-form textarea{min-height:120px;resize:vertical}
+.contact-form button.btn{justify-self:start;cursor:pointer}
+.contact-form .form-fallback{margin:0;color:var(--ink);font-weight:400}
+.contact-form .form-result{background:var(--cream);border:2px solid var(--red-l);border-radius:10px;padding:16px;color:var(--ink)}
+.contact-form .form-result p{margin:0 0 10px}
+.contact-form .form-result-title{font-weight:700}
+.contact-form .form-result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.contact-form .copy-status{margin:10px 0 0;font-weight:700;color:var(--red-d)}
+.contact-form .copy-status:empty{display:none}
+@media (max-width:860px){.contact-form .row{grid-template-columns:1fr}}

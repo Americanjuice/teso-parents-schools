@@ -12,24 +12,57 @@ document.querySelectorAll('.ph').forEach(function(el){
   if(src){el.style.backgroundImage='url('+mediaUrl(src)+')';el.classList.add('has-img');}
   else if(window.TESO_REVIEW_MODE){var s=document.createElement('span');s.className='ph-label';s.textContent='Photo needed: '+el.getAttribute('data-photo');el.appendChild(s);}
 });
-document.querySelectorAll('.hl-form').forEach(function(el){
-  var cfg=(window.TESO_FORMS||{})[el.getAttribute('data-form')];if(!cfg)return;
-  if(cfg.id){
-    var f=document.createElement('iframe');
-    f.src='https://api.leadconnectorhq.com/widget/form/'+encodeURIComponent(cfg.id);
-    f.title=cfg.name;f.id='inline-'+cfg.id;f.style.cssText='width:100%;height:100%;min-height:640px;border:none;border-radius:8px';
-    f.setAttribute('data-layout',"{'id':'INLINE'}");f.setAttribute('data-trigger-type','alwaysShow');f.setAttribute('data-trigger-value','');
-    f.setAttribute('data-activation-type','alwaysActivated');f.setAttribute('data-activation-value','');f.setAttribute('data-deactivation-type','neverDeactivate');
-    f.setAttribute('data-deactivation-value','');f.setAttribute('data-form-name',cfg.name);f.setAttribute('data-height','640');
-    f.setAttribute('data-layout-iframe-id','inline-'+cfg.id);f.setAttribute('data-form-id',cfg.id);
-    el.appendChild(f);
-    if(!document.getElementById('hl-embed')){var s=document.createElement('script');s.id='hl-embed';s.src='https://link.msgsndr.com/js/form_embed.js';document.body.appendChild(s);}
-  } else {
-    var box=document.createElement('div');box.className='form-slot';
-    box.innerHTML='<p class="slot-title">Form slot: '+cfg.name+'</p><p class="slot-note">This HighLevel form will appear here. Fields:</p>';
-    var ul=document.createElement('ul');cfg.fields.forEach(function(x){var li=document.createElement('li');li.textContent=x;ul.appendChild(li);});box.appendChild(ul);
-    var p=document.createElement('p');p.className='slot-note';p.innerHTML='Until then, email <a href="mailto:tesoparents@gmail.com">tesoparents@gmail.com</a>.';box.appendChild(p);
-    el.appendChild(box);
-  }
+
+// Forms: each form on this site opens the visitor's own email app with a message
+// addressed to tesoparents@gmail.com. No third-party form service is used.
+var TESO_EMAIL = 'tesoparents@gmail.com';
+var TESO_WHATSAPP = '256772851726';
+function tesoBuildMessage(form){
+  var lines = [];
+  form.querySelectorAll('input[name],select[name],textarea[name]').forEach(function(f){
+    var v = (f.value || '').trim();
+    if (v) lines.push(f.name + ': ' + v);
+  });
+  return lines.join('\n');
+}
+document.querySelectorAll('form[data-mailto-form]').forEach(function(form){
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var subject = form.getAttribute('data-subject') || 'Website message';
+    var body = tesoBuildMessage(form);
+    var mail = 'mailto:' + TESO_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    var box = form.querySelector('.form-result');
+    if (box) {
+      box.hidden = false;
+      var sum = box.querySelector('.form-summary');
+      if (sum) sum.value = 'To: ' + TESO_EMAIL + '\nSubject: ' + subject + '\n\n' + body;
+      var oe = box.querySelector('.open-email'); if (oe) oe.href = mail;
+      var wa = box.querySelector('.send-whatsapp'); if (wa) wa.href = 'https://wa.me/' + TESO_WHATSAPP + '?text=' + encodeURIComponent(subject + '\n\n' + body);
+      var st = box.querySelector('.copy-status'); if (st) st.textContent = '';
+    }
+    window.location.href = mail;
+  });
+  var copy = form.querySelector('.copy-summary');
+  if (copy) copy.addEventListener('click', function(){
+    var sum = form.querySelector('.form-summary');
+    var st = form.querySelector('.copy-status');
+    function done(ok){ if (st) st.textContent = ok ? 'Copied. Now paste it into an email or WhatsApp message.' : 'Please select the message above and copy it.'; }
+    function fallback(){ try { sum.focus(); sum.select(); done(document.execCommand('copy')); } catch (err) { done(false); } }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(sum.value).then(function(){ done(true); }, fallback); }
+    else fallback();
+  });
 });
-document.querySelectorAll('[data-interest]').forEach(function(a){a.addEventListener('click',function(){try{sessionStorage.setItem('tesoInterest',a.getAttribute('data-interest'));}catch(e){}});});
+function tesoApplyInterest(v){
+  var sel = document.querySelector('#donor-form select[name="I\'m interested in"]');
+  if (!sel || !v) return;
+  var found = false;
+  Array.prototype.forEach.call(sel.options, function(o){ if (o.text === v) { sel.value = o.value; found = true; } });
+  if (!found) { var o = document.createElement('option'); o.text = v; sel.add(o); sel.value = v; }
+}
+document.querySelectorAll('[data-interest]').forEach(function(a){ a.addEventListener('click', function(){
+  var v = a.getAttribute('data-interest');
+  try { sessionStorage.setItem('tesoInterest', v); } catch (e) {}
+  tesoApplyInterest(v);
+}); });
+try { tesoApplyInterest(sessionStorage.getItem('tesoInterest')); } catch (e) {}
